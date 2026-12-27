@@ -1,13 +1,13 @@
-<p>Services: {{serviceCount}}</p>
-
-<button (click)="addService()" [disabled]="serviceCount>=5">
-  Add Service
+<p>Count: {{ count() }}</p>
+<p>Remain: {{ remain() }}</p>
+<button (click)="update()" [disabled]="isFull()">
+  + Add
 </button>
 
-<button (click)="resetCounter()">
+<button (click)="remove()" [disabled]="count() === 0">
+  - Remove
+</button>
+
+<button (click)="reset()">
   Reset
-</button>
-
-<button (click)="decreaseCounter()" [disabled]="serviceCount<=0">
-  Decrease
 </button>
