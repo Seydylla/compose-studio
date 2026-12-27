@@ -3,3 +3,11 @@
 <button (click)="addService()" [disabled]="serviceCount>=5">
   Add Service
 </button>
+
+<button (click)="resetCounter()">
+  Reset
+</button>
+
+<button (click)="decreaseCounter()" [disabled]="serviceCount<=0">
+  Decrease
+</button>

@@ -11,4 +11,12 @@ export class ServerList {
   addService(){
     this.serviceCount++
   }
+
+  resetCounter(){
+    this.serviceCount=0
+  }
+
+  decreaseCounter(){
+    this.serviceCount--
+  }
 }
