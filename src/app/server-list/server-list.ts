@@ -15,6 +15,8 @@ export class ServerList {
   services = signal<DockerService[]>([]);
   nextId = 1;
 
+  count = computed(() => this.services().length)
+
   addService() {
     const newService: DockerService = {
       id: this.nextId++,
