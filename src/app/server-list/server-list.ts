@@ -17,11 +17,11 @@ export class ServerList {
 
   count = computed(() => this.services().length)
 
-  addService(serviceName: string) {
+  addService(name: string, image: string) {
     const newService: DockerService = {
       id: this.nextId++,
-      name: 'Web service',
-      image: serviceName
+      name: name,
+      image: image
     };
 
     this.services.update(list => [...list, newService]);
@@ -29,7 +29,7 @@ export class ServerList {
 
   removeService(id: number) {
     this.services.update(list =>
-      list.filter(service => service.id != id)
+      list.filter(service => service.id !== id)
     );
   }
 
