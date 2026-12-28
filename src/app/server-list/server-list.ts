@@ -1,4 +1,9 @@
 import { Component, signal, computed } from '@angular/core';
+interface DockerService {
+  id: number;
+  name: string;
+  image: string;
+}
 
 @Component({
   selector: 'app-server-list',
@@ -7,22 +12,27 @@ import { Component, signal, computed } from '@angular/core';
   styleUrl: './server-list.css',
 })
 export class ServerList {
-  count = signal(0);
+  services = signal<DockerService[]>([]);
+  nextId = 1;
 
-  remain = computed(() => 5 - this.count());
-  isFull = computed(() => this.count() >= 5);
-  update(){
-    if(!this.isFull()) {
-      this.count.update(v => v + 1)
-    }
-  }
-  remove(){
-    if(this.count() >= 0) {
-      this.count.update(v => v - 1)
-    }
+  addService() {
+    const newService: DockerService = {
+      id: this.nextId++,
+      name: 'Web service',
+      image: 'nginx:alpine'
+    };
+
+    this.services.update(list => [...list, newService]);
   }
 
-  reset(){
-    this.count.set(0)
+  removeService(id: number) {
+    this.services.update(list =>
+      list.filter(service => service.id != id)
+    );
   }
+
+  reset() {
+    this.services.set([]);
+  }
+
 }

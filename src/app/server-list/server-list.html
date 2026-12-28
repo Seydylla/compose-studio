@@ -1,13 +1,20 @@
-<p>Count: {{ count() }}</p>
-<p>Remain: {{ remain() }}</p>
-<button (click)="update()" [disabled]="isFull()">
-  + Add
-</button>
+<h2>Services: </h2>
 
-<button (click)="remove()" [disabled]="count() === 0">
-  - Remove
-</button>
+<button (click)="addService()">+ Add Service</button>
 
-<button (click)="reset()">
-  Reset
-</button>
+@for (service of services(); track service.id) {
+  <div>
+    <h3>{{ service.name }}</h3>
+    <p>{{ service.image }}</p>
+
+    <button (click)="removeService(service.id)">
+      Remove
+    </button>
+  </div>
+} @empty {
+  <p>No services added.</p>
+}
+
+@if (count() > 0) {
+  <button (click)="reset()">Clear all</button>
+}
