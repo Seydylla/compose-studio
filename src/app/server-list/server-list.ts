@@ -17,11 +17,11 @@ export class ServerList {
 
   count = computed(() => this.services().length)
 
-  addService() {
+  addService(serviceName: string) {
     const newService: DockerService = {
       id: this.nextId++,
       name: 'Web service',
-      image: 'nginx:alpine'
+      image: serviceName
     };
 
     this.services.update(list => [...list, newService]);

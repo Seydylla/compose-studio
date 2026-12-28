@@ -1,6 +1,8 @@
 <h2>Services: {{ count() }}</h2>
 
-<button (click)="addService()">+ Add Service</button>
+<button (click)="addService('Nginx')">+ Add Nginx</button>
+<button (click)="addService('PostgreSQL')">+ Add PostgreSQL</button>
+<button (click)="addService('Redis')">+ Add Redis</button>
 
 @for (service of services(); track service.id) {
   <div>
