@@ -4,6 +4,8 @@ interface DockerService {
   id: number;
   name: string;
   image: string;
+  host: number;
+  port: number
 }
 
 @Component({
@@ -17,10 +19,12 @@ export class ServerList {
   nextId = 1;
   serviceName = signal('');
   serviceImage = signal('');
+  serviceHost = signal<number>(8080);
+  servicePort = signal<number>(80);
 
   count = computed(() => this.services().length)
 
-  addService(name: string, image: string) {
+  addService(name: string, image: string, host: number, port: number) {
 
     if(!name.trim() || !image.trim()) {
       return
@@ -29,7 +33,9 @@ export class ServerList {
     const newService: DockerService = {
       id: this.nextId++,
       name: name.trim(),
-      image: image.trim()
+      image: image.trim(),
+      host: host,
+      port: port
     };
 
     this.services.update(list => [...list, newService]);
@@ -38,11 +44,15 @@ export class ServerList {
   submitService() {
     this.addService(
       this.serviceName(),
-      this.serviceImage()
+      this.serviceImage(),
+      this.serviceHost(),
+      this.servicePort()
     );
 
     this.serviceName.set('')
     this.serviceImage.set('')
+    this.serviceHost.set(8080)
+    this.servicePort.set(80)
   }
 
   removeService(id: number) {

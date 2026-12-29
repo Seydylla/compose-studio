@@ -38,6 +38,30 @@
         >
       </div>
 
+      <div class="form-group">
+        <label for="serviceHost">Host port</label>
+
+        <input
+          id="serviceHost"
+          type="number"
+          name="serviceHost"
+          [(ngModel)]="serviceHost"
+          placeholder="8080"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="servicePort">Container Port</label>
+
+        <input
+          id="servicePort"
+          type="number"
+          name="servicePort"
+          [(ngModel)]="servicePort"
+          placeholder="80"
+        >
+      </div>
+
     </div>
 
     <div class="form-actions">
@@ -92,6 +116,14 @@
         <div class="service-info">
           <h4>{{ service.name }}</h4>
           <p>{{ service.image }}</p>
+
+          <div class="port-mapping">
+            <span class="port-label">Ports</span>
+
+            <span class="port-value">
+              {{ service.host }}:{{ service.port }}
+            </span>
+          </div>
         </div>
 
         <button
