@@ -1,30 +1,146 @@
-<h2>Services: {{ count() }}</h2>
+<section class="workspace">
 
-<button (click)="addService('Nginx', 'nginx:alpine')">
-  + Add Nginx
-</button>
-
-<button (click)="addService('PostgreSQL', 'postgres:alpine')">
-  + Add PostgreSQL
-</button>
-
-<button (click)="addService('Redis', 'redis:alpine')">
-  + Add Redis
-</button>
-
-@for (service of services(); track service.id) {
-  <div>
-    <h3>{{ service.name }}</h3>
-    <p>{{ service.image }}</p>
-
-    <button (click)="removeService(service.id)">
-      Remove
-    </button>
+  <div class="section-heading">
+    <h2>Services</h2>
+    <p>Configure and manage your Docker services.</p>
   </div>
-} @empty {
-  <p>No services added.</p>
-}
 
-@if (count() > 0) {
-  <button (click)="reset()">Clear all</button>
-}
+  <form
+    class="service-form"
+    (ngSubmit)="submitService()"
+  >
+
+    <h3>New service</h3>
+
+    <div class="form-fields">
+
+      <div class="form-group">
+        <label for="serviceName">Service name</label>
+
+        <input
+          id="serviceName"
+          type="text"
+          name="serviceName"
+          [(ngModel)]="serviceName"
+          placeholder="web"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="serviceImage">Docker image</label>
+
+        <input
+          id="serviceImage"
+          type="text"
+          name="serviceImage"
+          [(ngModel)]="serviceImage"
+          placeholder="nginx:alpine"
+        >
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button
+        class="add-button"
+        type="submit"
+        [disabled]="!serviceName().trim() || !serviceImage().trim()"
+      >
+        <span>+</span>
+        Add service
+      </button>
+    </div>
+
+  </form>
+
+  <div class="list-heading">
+
+    <div class="list-title">
+      <h3>Configured services</h3>
+      <span class="count">{{ count() }}</span>
+    </div>
+
+    @if (count() > 0) {
+      <button class="clear-button" (click)="reset()">
+        Clear all
+      </button>
+    }
+
+  </div>
+
+  <div class="service-list">
+
+    @for (service of services(); track service.id) {
+
+      <div class="service-card">
+
+        <div class="service-icon">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+            <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/>
+            <path d="m3 7 9 5 9-5M12 12v10"/>
+          </svg>
+        </div>
+
+        <div class="service-info">
+          <h4>{{ service.name }}</h4>
+          <p>{{ service.image }}</p>
+        </div>
+
+        <button
+          class="remove-button"
+          (click)="removeService(service.id)"
+          aria-label="Remove service"
+          title="Remove service"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18M8 6V4h8v2"/>
+            <path d="m5 6 1 14h12l1-14M10 10v6M14 10v6"/>
+          </svg>
+        </button>
+
+      </div>
+
+    } @empty {
+
+      <div class="empty-state">
+
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/>
+          <path d="m3 7 9 5 9-5M12 12v10"/>
+        </svg>
+
+        <h3>No services yet</h3>
+        <p>Add a service to get started.</p>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

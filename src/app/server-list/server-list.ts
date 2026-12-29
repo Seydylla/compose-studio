@@ -1,4 +1,5 @@
 import { Component, signal, computed } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 interface DockerService {
   id: number;
   name: string;
@@ -7,24 +8,41 @@ interface DockerService {
 
 @Component({
   selector: 'app-server-list',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './server-list.html',
   styleUrl: './server-list.css',
 })
 export class ServerList {
   services = signal<DockerService[]>([]);
   nextId = 1;
+  serviceName = signal('');
+  serviceImage = signal('');
 
   count = computed(() => this.services().length)
 
   addService(name: string, image: string) {
+
+    if(!name.trim() || !image.trim()) {
+      return
+    }
+
     const newService: DockerService = {
       id: this.nextId++,
-      name: name,
-      image: image
+      name: name.trim(),
+      image: image.trim()
     };
 
     this.services.update(list => [...list, newService]);
+  }
+
+  submitService() {
+    this.addService(
+      this.serviceName(),
+      this.serviceImage()
+    );
+
+    this.serviceName.set('')
+    this.serviceImage.set('')
   }
 
   removeService(id: number) {
@@ -36,5 +54,7 @@ export class ServerList {
   reset() {
     this.services.set([]);
   }
+
+  username = signal('');
 
 }
