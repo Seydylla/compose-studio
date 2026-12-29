@@ -65,6 +65,4 @@ export class ServerList {
     this.services.set([]);
   }
 
-  username = signal('');
-
 }
