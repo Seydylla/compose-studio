@@ -1,0 +1,12 @@
+<div class="service-card">
+  <h4>{{ service().name }}</h4>
+  <p>{{ service().image }}</p>
+
+  <p>
+    {{ service().host }}:{{ service().port }}
+  </p>
+
+  <button (click)="remove()">
+    Remove
+  </button>
+</div>

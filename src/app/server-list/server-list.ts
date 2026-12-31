@@ -1,16 +1,11 @@
 import { Component, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-interface DockerService {
-  id: number;
-  name: string;
-  image: string;
-  host: number;
-  port: number
-}
+import { DockerService } from '../models/docker-service';
+import { ServiceCard } from '../service-card/service-card';
 
 @Component({
   selector: 'app-server-list',
-  imports: [FormsModule],
+  imports: [FormsModule, ServiceCard],
   templateUrl: './server-list.html',
   styleUrl: './server-list.css',
 })
