@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+
+  transition: background 0.15s;
+  animation: fadeIn 0.2s ease;
+}
+
+.service-card:hover {
+  background: #141416;
+}
+
+.service-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #18181b;
+  color: var(--text-secondary);
+}
+
+.service-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.service-info h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.service-info p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Port mapping */
+
+.port-mapping {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.port-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.port-value {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #d4d4d8;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+/* Remove button */
+
+.remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+
+  transition: background 0.15s,
+              color 0.15s,
+              border-color 0.15s;
+}
+
+.remove-button:hover {
+  background: #ef444410;
+  color: var(--danger);
+}
+
+.remove-button:focus-visible {
+  outline: 2px solid #a1a1aa;
+  outline-offset: 3px;
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .service-card {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none;
+    transition: none;
+  }
+}

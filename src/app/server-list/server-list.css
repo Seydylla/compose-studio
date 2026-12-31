@@ -117,6 +117,8 @@ button {
   font-size: 13px;
   font-weight: 500;
 
+  cursor: pointer;
+
   transition: background 0.15s,
               color 0.15s,
               border-color 0.15s;
@@ -177,85 +179,6 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* Service list */
-
-.service-list {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-/* Service rows */
-
-.service-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
-
-  transition: background 0.15s;
-  animation: fadeIn 0.2s ease;
-}
-
-.service-card + .service-card {
-  border-top: 1px solid var(--border);
-}
-
-.service-card:hover {
-  background: #141416;
-}
-
-.service-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #18181b;
-  color: var(--text-secondary);
-}
-
-.service-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.service-info h4 {
-  margin: 0 0 5px;
-  font-size: 14px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.service-info p {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-family: 'Cascadia Code', Consolas, monospace;
-  overflow-wrap: anywhere;
-}
-
-/* Remove */
-
-.remove-button {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  background: transparent;
-  color: var(--text-muted);
-}
-
-.remove-button:hover {
-  background: #ef444410;
-  color: var(--danger);
-}
-
 /* Clear all */
 
 .clear-button {
@@ -267,6 +190,19 @@ button:focus-visible {
 .clear-button:hover {
   background: #ef444410;
   color: var(--danger);
+}
+
+/* Service list */
+
+.service-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+app-service-card + app-service-card {
+  border-top: 1px solid var(--border);
 }
 
 /* Empty state */
@@ -294,20 +230,6 @@ button:focus-visible {
   color: var(--text-muted);
 }
 
-/* Animation */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Responsive */
 
 @media (max-width: 600px) {
@@ -319,21 +241,16 @@ button:focus-visible {
     font-size: 26px;
   }
 
-  .form-fields {
-    grid-template-columns: 1fr;
-  }
-
   .service-form {
     padding: 18px;
   }
 
-  .add-button {
-    width: 100%;
+  .form-fields {
+    grid-template-columns: 1fr;
   }
 
-  .service-card {
-    padding: 14px;
-    gap: 10px;
+  .add-button {
+    width: 100%;
   }
 }
 
@@ -344,40 +261,15 @@ button:focus-visible {
   }
 }
 
+/* Remove number input arrows */
 
-/*Remove bad things*/
-
-/* Chrome, Edge, Safari */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-/* Firefox */
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
-}
-
-.port-mapping {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.port-label {
-  font-size: 11px;
-  color: var(--text-secondary);
-}
-
-.port-value {
-  background: #18181b;
-  border: 1px solid #27272a;
-  color: #d4d4d8;
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-family: Consolas, monospace;
-  font-size: 12px;
 }
