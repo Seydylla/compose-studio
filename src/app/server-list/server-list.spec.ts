@@ -13,6 +13,13 @@ describe('ServerList', () => {
 
     fixture = TestBed.createComponent(ServerList);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('service', {
+      id: 1,
+      name: 'web',
+      image: 'nginx:alpine',
+      host: 8080,
+      port: 80
+    });
     await fixture.whenStable();
   });
 
