@@ -19,15 +19,24 @@ export class ServerList {
   nextId = 1;
   serviceName = signal('');
   serviceImage = signal('');
-  serviceHost = signal<number>(8080);
-  servicePort = signal<number>(80);
+  serviceHost = signal<number | null>(8080);
+  servicePort = signal<number | null>(80);
 
   count = computed(() => this.services().length)
 
-  addService(name: string, image: string, host: number, port: number) {
+  addService(
+    name: string,
+    image: string,
+    host: number | null,
+    port: number | null
+  ) {
+    if (!name.trim() || !image.trim()) {
+      return false;
+    }
 
-    if(!name.trim() || !image.trim()) {
-      return
+    if (!this.isValidPort(host) ||
+        !this.isValidPort(port)) {
+      return false;
     }
 
     const newService: DockerService = {
@@ -39,6 +48,8 @@ export class ServerList {
     };
 
     this.services.update(list => [...list, newService]);
+
+    return true;
   }
 
   submitService() {
@@ -64,5 +75,19 @@ export class ServerList {
   reset() {
     this.services.set([]);
   }
+
+  isValidPort(port: number | null): port is number {
+    return port !== null &&
+          Number.isInteger(port) &&
+          port >= 1 &&
+          port <= 65535;
+  }
+
+  isValid = computed(() =>
+    this.serviceName().trim() !== '' &&
+    this.serviceImage().trim() !== '' &&
+    this.isValidPort(this.serviceHost()) &&
+    this.isValidPort(this.servicePort())
+  );
 
 }
