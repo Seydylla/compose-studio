@@ -53,17 +53,21 @@ export class ServerList {
   }
 
   submitService() {
-    this.addService(
+    const success = this.addService(
       this.serviceName(),
       this.serviceImage(),
       this.serviceHost(),
       this.servicePort()
     );
 
-    this.serviceName.set('')
-    this.serviceImage.set('')
-    this.serviceHost.set(8080)
-    this.servicePort.set(80)
+    if (!success) {
+      return;
+    }
+
+    this.serviceName.set('');
+    this.serviceImage.set('');
+    this.serviceHost.set(8080);
+    this.servicePort.set(80);
   }
 
   removeService(id: number) {
